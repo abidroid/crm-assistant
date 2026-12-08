@@ -40,3 +40,6 @@ def get_conn(path=None):
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
+def init_db(conn):
+    conn.executescript(SCHEMA)
+    conn.commit()
